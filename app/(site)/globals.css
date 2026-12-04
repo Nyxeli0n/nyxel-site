@@ -178,6 +178,8 @@ main {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
+  scroll-behavior: smooth;
+  flex-wrap: nowrap;
   margin-bottom: var(--space-12);
   padding-bottom: var(--space-2);
 }
@@ -187,15 +189,6 @@ main {
 }
 .page-navigation a[aria-current="page"] {
   color: var(--foreground);
-}
-.page-navigation a[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: currentColor;
 }
 /* An inset ring remains visible inside the scrollable navigation. */
 .page-navigation a:focus-visible {
@@ -855,7 +848,6 @@ main {
 }
 
 .contacts a::after { content: none; }
-.page-navigation { overflow: visible; flex-wrap: nowrap; }
 .contacts.page-navigation { margin-bottom: var(--space-12); }
 .project-card::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 0; height: 2px; background: var(--foreground); transition: width 300ms ease; pointer-events: none; }
 .project-card:focus-within::after { width: 100%; }
@@ -864,19 +856,16 @@ main {
 
 .page-indicator {
   position: absolute;
-  top: 0;
+  bottom: calc(var(--space-2) + 6px);
   left: 0;
   height: 2px;
   width: var(--indicator-width, 0px);
   background: var(--foreground);
   opacity: var(--indicator-opacity, 0);
-  transform: translate(var(--indicator-x, 0px), var(--indicator-y, 0px));
+  transform: translateX(var(--indicator-x, 0px));
   transition:
     transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
     width 350ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 150ms ease;
   pointer-events: none;
 }
-
-.page-navigation a[aria-current="page"]::after { content: none; }
-.page-navigation { flex-wrap: wrap; row-gap: 28px; }

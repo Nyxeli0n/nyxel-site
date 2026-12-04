@@ -20,22 +20,24 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
   );
   const navigation = useRef<HTMLElement>(null);
 
-  function moveIndicator(href?: string) {
+  function moveIndicator(href?: string, reveal = false) {
     const nav = navigation.current;
     if (!nav) return;
     const link = href
       ? nav.querySelector<HTMLAnchorElement>(`a[href="${href}"]`)
       : null;
     nav.style.setProperty("--indicator-opacity", link ? "1" : "0");
-    if (link) {
-      const bounds = link.getBoundingClientRect();
-      const origin = nav.getBoundingClientRect();
-      nav.style.setProperty("--indicator-x", `${bounds.left - origin.left}px`);
-      nav.style.setProperty(
-        "--indicator-y",
-        `${bounds.bottom - origin.top + 8}px`,
-      );
-      nav.style.setProperty("--indicator-width", `${bounds.width}px`);
+    if (!link) return;
+
+    const left = link.offsetLeft;
+    const width = link.getBoundingClientRect().width;
+    nav.style.setProperty("--indicator-x", `${left}px`);
+    nav.style.setProperty("--indicator-width", `${width}px`);
+
+    const isOutsideViewport =
+      left < nav.scrollLeft || left + width > nav.scrollLeft + nav.clientWidth;
+    if (reveal && isOutsideViewport) {
+      nav.scrollTo({ left: left - (nav.clientWidth - width) / 2 });
     }
   }
 
@@ -43,7 +45,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
     const nav = navigation.current;
     if (!nav) return;
     const update = () => moveIndicator(activePage?.href);
-    update();
+    moveIndicator(activePage?.href, true);
     const observer = new ResizeObserver(update);
     observer.observe(nav);
     nav.querySelectorAll("a").forEach((link) => observer.observe(link));
