@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 export type Entry = {
   name: string;
@@ -47,11 +49,27 @@ export default function EntryList({
           </div>
         );
         return (
-          <li className="project-card" key={entry.href ?? entry.name}>
+          <li
+            className="project-card"
+            key={entry.href ?? entry.name}
+            onPointerLeave={(event) => {
+              event.currentTarget.removeAttribute("data-link-activated");
+            }}
+          >
             {entry.href ? (
               <Link
                 className="project-link"
                 href={entry.href}
+                onClick={(event) => {
+                  if (variant === "projects") {
+                    event.currentTarget.parentElement?.setAttribute("data-link-activated", "");
+                  }
+                }}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(":focus-visible")) {
+                    event.currentTarget.parentElement?.removeAttribute("data-link-activated");
+                  }
+                }}
                 target={
                   entry.href.startsWith("https://") ? "_blank" : undefined
                 }

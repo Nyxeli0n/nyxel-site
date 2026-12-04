@@ -180,7 +180,7 @@ main {
   scrollbar-width: thin;
   scroll-behavior: smooth;
   flex-wrap: nowrap;
-  margin-bottom: var(--space-12);
+  margin-bottom: var(--space-6);
   padding-bottom: var(--space-2);
 }
 .page-navigation a {
@@ -550,7 +550,7 @@ main {
   color: var(--foreground);
 }
 .theme-toggle:focus-visible,
-.project-card:focus-within {
+.project-card:not([data-link-activated]):has(> .project-link:focus-visible) {
   border-color: var(--foreground);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -561,7 +561,7 @@ main {
     color: var(--foreground);
   }
   .theme-toggle:hover,
-  .project-card:hover {
+  .project-card:not([data-link-activated]):hover {
     border-color: var(--foreground);
   }
   .media-trigger:hover .media-title {
@@ -848,10 +848,19 @@ main {
 }
 
 .contacts a::after { content: none; }
-.contacts.page-navigation { margin-bottom: var(--space-12); }
 .project-card::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 0; height: 2px; background: var(--foreground); transition: width 300ms ease; pointer-events: none; }
-.project-card:focus-within::after { width: 100%; }
-@media (hover:hover) and (pointer:fine) { .project-card:hover::after { width: 100%; } }
+.project-card:not([data-link-activated]):has(> .project-link:focus-visible)::after {
+  width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-card:not([data-link-activated]):hover::after {
+    width: 100%;
+  }
+}
+.project-card[data-link-activated],
+.project-card[data-link-activated]::after {
+  transition: none;
+}
 .book-title, .poster-title { font-family: var(--font-body); line-height: 1.6; margin-top: 16px; min-height: 3.2em; }
 
 .page-indicator {
