@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import RichText from "../../components/RichText";
+import Markdown from "../../components/Markdown";
 import { notFound } from "next/navigation";
 import { readContent } from "../../lib/content-store";
 export const dynamic = "force-dynamic";
@@ -24,11 +24,7 @@ export default async function Page({ params }: Props) {
           <time dateTime={entry.date}>{entry.date}</time>
         </header>
         <div className="prose">
-          {entry.body?.length ? (
-            <RichText value={entry.body} />
-          ) : (
-            entry.paragraphs.map((text, i) => <p key={i}>{text}</p>)
-          )}
+          <Markdown value={entry.body ?? entry.paragraphs.join("\n\n")} />
         </div>
       </article>
       <ul className="back-link">
