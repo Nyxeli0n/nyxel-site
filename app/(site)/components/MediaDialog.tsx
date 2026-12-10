@@ -2,7 +2,6 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import Image from "next/image";
-import RichText from "./RichText";
 import type { Favorite } from "../content";
 
 export default function MediaDialog({
@@ -10,11 +9,13 @@ export default function MediaDialog({
   children,
   triggerClass = "",
   showLinks = true,
+  reviewContent,
 }: {
   item: Favorite;
   children: React.ReactNode;
   triggerClass?: string;
   showLinks?: boolean;
+  reviewContent?: React.ReactNode;
 }) {
   const links =
     item.links ?? (item.href ? [{ label: "公式サイト", href: item.href }] : []);
@@ -84,13 +85,7 @@ export default function MediaDialog({
                 </span>
               </div>
               <div className="prose">
-                {item.reviewBlocks?.length ? (
-                  <RichText value={item.reviewBlocks} />
-                ) : item.review ? (
-                  item.review
-                    .split(/\n\s*\n/)
-                    .map((paragraph, i) => <p key={i}>{paragraph}</p>)
-                ) : (
+                {reviewContent ?? (
                   <p className="empty-state">感想はまだありません。</p>
                 )}
               </div>

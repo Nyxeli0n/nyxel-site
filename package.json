@@ -10,19 +10,17 @@
     "test": "node scripts/test-github-projects.mjs"
   },
   "dependencies": {
-    "@portabletext/react": "^8.0.1",
     "@radix-ui/react-dialog": "^1.3.1",
-    "@sanity/client": "^8.14.1",
-    "@sanity/locale-ja-jp": "^1.1.40",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
+    "isomorphic-dompurify": "^4.10.0",
     "next": "16.4.4",
-    "next-sanity": "^13.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^6.22.0",
     "sharp": "0.35.5",
-    "styled-components": "^6.6.0"
+    "styled-components": "^6.6.0",
+    "v0-cms": "^0.1.2",
+    "zod": "^4.6.7"
   },
   "overrides": {
     "postcss": "8.5.32",

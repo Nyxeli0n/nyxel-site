@@ -1,4 +1,3 @@
-import type { PortableTextBlock } from "@portabletext/react";
 export type Favorite = {
   name: string;
   creator?: string;
@@ -9,7 +8,6 @@ export type Favorite = {
   aspectRatio?: string;
   review?: string;
   rating?: number;
-  reviewBlocks?: PortableTextBlock[];
   facts?: { label: string; value: string }[];
   links?: { label: string; href: string }[];
 };
@@ -18,5 +16,5 @@ export type DiaryEntry = {
   date: string;
   title: string;
   paragraphs: string[];
-  body?: PortableTextBlock[];
+  body?: string;
 };

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import MediaDialog from "./MediaDialog";
+import Markdown from "./Markdown";
 import type { CSSProperties } from "react";
 import type { Favorite } from "../content";
 
@@ -44,7 +45,11 @@ export default function BookShelf({ books }: { books: Favorite[] }) {
         );
         return (
           <li className="book-item" key={book.name}>
-            <MediaDialog item={book} triggerClass="book-hit">
+            <MediaDialog
+              item={book}
+              triggerClass="book-hit"
+              reviewContent={book.review ? <Markdown value={book.review} /> : undefined}
+            >
               {cover}
               <span className="book-title" lang="ja">
                 {book.name}

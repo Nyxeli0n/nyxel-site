@@ -1,5 +1,6 @@
 import Image from "next/image";
 import MediaDialog from "./MediaDialog";
+import Markdown from "./Markdown";
 import type { Favorite } from "../content";
 
 export default function PosterGrid({ movies }: { movies: Favorite[] }) {
@@ -27,7 +28,12 @@ export default function PosterGrid({ movies }: { movies: Favorite[] }) {
         );
         return (
           <li key={movie.name}>
-            <MediaDialog item={movie} triggerClass="poster" showLinks={false}>
+            <MediaDialog
+              item={movie}
+              triggerClass="poster"
+              showLinks={false}
+              reviewContent={movie.review ? <Markdown value={movie.review} /> : undefined}
+            >
               {poster}
             </MediaDialog>
             {movie.note && <p className="media-note">{movie.note}</p>}
