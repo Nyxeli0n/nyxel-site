@@ -16,6 +16,13 @@ const client = createClient({
   useCdn: false,
   perspective: "published",
 });
+
+const previousDefaultBio = [
+  "Nyxel（ニクセル）といいます。東京で学生をしています。専攻は社会情報学です。",
+  "ここでは作ったものや、考えていることや、みたものの感想などを載せています。",
+  "Xのフォローもぜひ。",
+];
+
 export const readContent = cache(async (): Promise<SiteContent> => {
   const content = await client.fetch<SiteContent>(
     `{
@@ -25,8 +32,12 @@ export const readContent = cache(async (): Promise<SiteContent> => {
     {},
     { cache: "no-store" },
   );
+  const isPreviousDefault =
+    content.bio.length === previousDefaultBio.length &&
+    content.bio.every((paragraph, index) => paragraph === previousDefaultBio[index]);
+
   return {
     ...content,
-    bio: content.bio.length > 0 ? content.bio : defaultBio,
+    bio: content.bio.length === 0 || isPreviousDefault ? defaultBio : content.bio,
   };
 });
