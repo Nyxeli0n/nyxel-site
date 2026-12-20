@@ -77,7 +77,6 @@ assert.deepEqual(
   plain(await readProjects()).map(({ description, href }) => [description, href]),
   [
     ["Another project", "https://github.com/Nyxeli0n/repo-2"],
-    ["本サイト", "https://nyxelion.dev"],
   ],
 );
 batches = [[old, newest]];

@@ -33,7 +33,8 @@ export async function readProjects() {
     .filter(
       (repository) =>
         !repository.private &&
-        repository.owner.login.toLowerCase() === owner.toLowerCase(),
+        repository.owner.login.toLowerCase() === owner.toLowerCase() &&
+        repository.name.toLowerCase() !== "nyxel-site",
     )
     .sort(
       (a, b) =>
@@ -42,14 +43,8 @@ export async function readProjects() {
 
   const publicProjects = projects.map((repository, index) => ({
     name: repository.name,
-    description:
-      repository.name.toLowerCase() === "nyxel-site"
-        ? "本サイト"
-        : repository.description ?? "",
-    href:
-      repository.name.toLowerCase() === "nyxel-site"
-        ? "https://nyxelion.dev"
-        : `https://github.com/${owner}/${encodeURIComponent(repository.name)}`,
+    description: repository.description ?? "",
+    href: `https://github.com/${owner}/${encodeURIComponent(repository.name)}`,
     number: String(projects.length - index).padStart(2, "0"),
   }));
   return [

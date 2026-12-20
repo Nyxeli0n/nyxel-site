@@ -8,8 +8,6 @@ import ThemeToggle from "./ThemeToggle";
 const pages = [
   { href: "/", title: "About" },
   { href: "/projects", title: "Projects" },
-  { href: "/books", title: "Book reviews" },
-  { href: "/movies", title: "Movie reviews" },
   { href: "/diary", title: "Blog" },
 ];
 
@@ -61,7 +59,7 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
         <ThemeToggle />
       </header>
       <nav className="contacts fade-in delay-1" aria-label="Navigation">
-        <a href="https://x.com/nyxeli0n" target="_blank" rel="noreferrer">
+        <a href="https://x.com/nyxel_io" target="_blank" rel="noreferrer">
           X
         </a>
         <a href="https://github.com/Nyxeli0n" target="_blank" rel="noreferrer">
