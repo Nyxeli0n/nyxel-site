@@ -1,1 +1,1 @@
-export const defaultBio = ["Nyxelです。作ったものや考えたことを載せています。"];
+export const defaultBio = ["B2（社会情報学）"];
